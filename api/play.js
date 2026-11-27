@@ -275,8 +275,23 @@ async function anthropic(userPrompt, model, maxTokens) {
 const textOf = data => (data.content || []).filter(c => c.type === "text").map(c => c.text).join("");
 function answerOf(data) {
   const t = (data.content || []).find(c => c.type === "tool_use");
-  if (t && t.input && typeof t.input === "object") return t.input;
-  return extractJson(textOf(data));
+  if (t && t.input && typeof t.input === "object") return unwrap(t.input, 0);
+  return unwrap(extractJson(textOf(data)), 0);
+}
+// Sometimes the AI sends a part of the answer as JSON written inside a text string
+// (for example "meal": "{\"name\": ...}"). Turn those back into real objects and lists.
+function unwrap(v, depth) {
+  if (depth > 4 || v == null) return v;
+  if (typeof v === "string") {
+    const s = v.trim();
+    if ((s[0] === "{" && s.endsWith("}")) || (s[0] === "[" && s.endsWith("]"))) {
+      try { return unwrap(JSON.parse(s), depth + 1); } catch (e) { try { return unwrap(JSON.parse(s.replace(/\r?\n/g, " ")), depth + 1); } catch (x) {} }
+    }
+    return v;
+  }
+  if (Array.isArray(v)) return v.map(x => unwrap(x, depth + 1));
+  if (typeof v === "object") { const o = {}; for (const k in v) o[k] = unwrap(v[k], depth + 1); return o; }
+  return v;
 }
 function why(data) {
   const t = textOf(data), tool = (data.content || []).find(c => c.type === "tool_use");
