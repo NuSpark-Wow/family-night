@@ -695,15 +695,23 @@ function storyShow(j, words, theme){
 }
 
 /* ===== 7. ONCE UPON A NOW ===== */
-const FABLES = [["🐻","Goldilocks and the Three Bears"],["🐢","The Tortoise and the Hare"],["🐺","The Boy Who Cried Wolf"],["🐜","The Ant and the Grasshopper"],["🐷","The Three Little Pigs"],["🧺","Little Red Riding Hood"],["🦁","The Lion and the Mouse"],["🍇","The Fox and the Grapes"]];
+const FABLES = [["🐻","Goldilocks and the Three Bears"],["🐢","The Tortoise and the Hare"],["🐺","The Boy Who Cried Wolf"],["🐜","The Ant and the Grasshopper"],["🐷","The Three Little Pigs"],["🧺","Little Red Riding Hood"],["🦁","The Lion and the Mouse"],["🍇","The Fox and the Grapes"],["🦢","The Ugly Duckling"],["🌱","Jack and the Beanstalk"],["🍪","The Gingerbread Man"],["🐔","The Little Red Hen"]];
 function fablePick(){
-  view.innerHTML = `<div class="panel">${head("fable")}<p class="lead">Pick a classic story. Mr. Paul retells it as if it happened today, with phones, apps and video calls. Same lesson, brand-new fun!</p><div class="h3">Pick a classic</div>${pickGrid(FABLES, "f")}</div>`;
+  view.innerHTML = `<div class="panel">${head("fable")}<p class="lead">Pick a classic story. Mr. Paul retells it as if it happened today, with phones, apps and video calls. Same lesson, brand-new fun!</p><div class="h3">Pick a classic</div>${pickGrid(FABLES, "f")}
+    <label class="fl" for="ownF">Or type the title of another classic story</label><div style="display:flex;gap:8px"><input class="inp" id="ownF" maxlength="60" autocomplete="off"><button class="big" id="goF" style="margin:0" disabled>Go</button></div>
+    <div class="ex">Examples: The Emperor's New Clothes, The Town Mouse and the Country Mouse, Hansel and Gretel. Old fairy tales and fables only, not movies or new books.</div></div>`;
   view.querySelectorAll("[data-f]").forEach(b => b.onclick = () => fableStart(b.dataset.f));
+  const ownF = $("#ownF");
+  ownF.oninput = () => { $("#goF").disabled = ownF.value.trim().length < 3; };
+  ownF.onkeydown = e => { if (e.key === "Enter" && ownF.value.trim().length >= 3) fableStart(ownF.value.trim()); };
+  $("#goF").onclick = () => fableStart(ownF.value.trim());
   say("Once Upon a Now! Pick a classic story.");
 }
 async function fableStart(fable){
   S.last = () => fableStart(fable); const run = ++S.run; loading("fable");
-  try { const j = await api({ mode:"fable", fable }); if (run !== S.run) return; fableRead(j, fable); }
+  try { const j = await api({ mode:"fable", fable }); if (run !== S.run) return;
+    if (j.off) { view.innerHTML = `<div class="panel">${head("fable")}<div class="box">${esc(j.message)}</div><button class="big" id="bk">Pick Another Story</button></div>`; $("#bk").onclick = fablePick; say(j.message); return; }
+    fableRead(j, fable); }
   catch (e) { if (run === S.run) fail("fable", e, () => fableStart(fable)); }
 }
 function fableRead(j, fable){
