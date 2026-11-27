@@ -78,7 +78,7 @@ Call give_answer with: {"rounds":[{"q":"Which is faster?","a":{"name":"Cheetah",
     const drink = clip(b.drink, 40) || "Milk";
     return `${lvl}\nGAME: What's for Dinner? The meal: "${meal}". The drink: "${drink}".
 If the meal is not a real food or is not appropriate, set "ok": false and give a kind "message". Otherwise explain what's in this meal for a ${age === "young" ? "5 to 8" : "9 to 12"} year old: the main ingredients (5 to 8), which food group each belongs to, where it comes from (farm, ocean, field, tree, cow and so on), and what it does for your body in kid words. Estimate the plate split by food group as whole percentages that add up to 100 for a typical serving. Then the drink: its typical added or natural sugar for a typical 8 oz glass in teaspoons (about 4 grams = 1 teaspoon), and 3 other common drinks to compare (always include water at 0). Use realistic, typical numbers and the word "about". No calories, no dieting, no good/bad food words: use "everyday food" and "sometimes food".
-Call give_answer with: {"ok":true,"meal":{"name":"${meal}","emoji":"one food emoji","ingredients":[{"name":"","group":"veggies|fruit|grains|protein|dairy|extras","from":"where it comes from, short","does":"what it does for your body, short"}],"plate":{"veggies":0,"fruit":0,"grains":0,"protein":0,"dairy":0,"extras":0},"balance":"one friendly sentence about how balanced the plate is","addOne":"one easy food to add to balance it"},"drink":{"name":"${drink}","sugarTsp":0,"compare":[{"name":"Water","sugarTsp":0},{"name":"","sugarTsp":0},{"name":"","sugarTsp":0}],"note":"one friendly sentence"},"kind":"everyday or sometimes, with one short reason","wow":"one surprising true food fact about this meal","job":"one age-safe kitchen job the kid can do to help make it (no knives or stove for young kids)","image":"Wikipedia title for a photo of the meal"}`;
+Call give_answer with these top-level fields (real JSON values, never JSON written inside a string): {"ok":true,"mealName":"${meal}","emoji":"one food emoji","ingredients":[{"name":"","group":"veggies|fruit|grains|protein|dairy|extras","from":"where it comes from, short","does":"what it does for your body, short"}],"plate":{"veggies":0,"fruit":0,"grains":0,"protein":0,"dairy":0,"extras":0},"balance":"one friendly sentence about how balanced the plate is","addOne":"one easy food to add to balance it","drinkName":"${drink}","sugarTsp":0,"compare":[{"name":"Water","sugarTsp":0},{"name":"","sugarTsp":0},{"name":"","sugarTsp":0}],"drinkNote":"one friendly sentence","kind":"everyday or sometimes, with one short reason","wow":"one surprising true food fact about this meal","job":"one age-safe kitchen job the kid can do to help make it (no knives or stove for young kids)","image":"Wikipedia title for a photo of the meal"}`;
   }
   if (mode === "creature") {
     const list = (Array.isArray(b.creatures) ? b.creatures : []).slice(0, 2).map((c, i) => {
@@ -87,9 +87,9 @@ Call give_answer with: {"ok":true,"meal":{"name":"${meal}","emoji":"one food emo
     }).join("\n");
     return `${lvl}\nGAME: Create-a-Creature.
 ${list}
-${tog ? "" : "Also invent one MYSTERY creature (mix 2 or 3 real animals of your choice) as the challenger; it is creature 2.\n"}For each creature: a fun name, a one-line tagline, which body part comes from which animal and the REAL animal science behind that part (true facts about the real animal), where it would live, what it would eat, how it hides or stays safe, and stats from 1 to 10 based on the real animals' abilities. Keep it friendly and cute, never scary. Then a friendly FACE-OFF challenge that is not a fight (a race, hide-and-seek, a swim, a climbing contest, a staring contest) decided by the stats, with a short fun story and one real animal fact.
+${tog ? "" : "Also invent one MYSTERY creature (mix 2 or 3 real animals of your choice) as the challenger. The \"creatures\" list must have exactly 2 items: the kid's creature first, then the mystery challenger.\n"}For each creature: a fun name, a one-line tagline, which body part comes from which animal and the REAL animal science behind that part (true facts about the real animal), where it would live, what it would eat, how it hides or stays safe, and stats from 1 to 10 based on the real animals' abilities. Keep it friendly and cute, never scary. Then a friendly FACE-OFF challenge that is not a fight (a race, hide-and-seek, a swim, a climbing contest, a staring contest) decided by the stats, with a short fun story and one real animal fact.
 For "look", choose features the creature has from this list only: wings, horns, tail, fins, shell, spots, stripes, long_neck, claws, antennae, trunk, big_ears, tentacles, beak, mane. Pick 2 to 5.
-Call give_answer with: {"creatures":[{"name":"","tagline":"","parts":[{"part":"eyes","from":"Owl","science":"true fact about the owl's eyes"}],"habitat":"","eats":"","hides":"","stats":{"speed":1,"strength":1,"smarts":1,"stealth":1,"swimming":1},"look":{"color":"a friendly hex color like #8e6ad8","features":["wings","horns"]}}],"faceoff":{"challenge":"a swimming race","winner":0 or 1 (index of the winning creature),"story":"3 to 4 fun sentences","fact":"one real animal fact"}}`;
+Call give_answer with (real JSON values, never JSON written inside a string): {"creatures":[{"name":"","tagline":"","parts":[{"part":"eyes","from":"Owl","science":"true fact about the owl's eyes"}],"habitat":"","eats":"","hides":"","stats":{"speed":1,"strength":1,"smarts":1,"stealth":1,"swimming":1},"look":{"color":"a friendly hex color like #8e6ad8","features":["wings","horns"]}}],"faceoff":{"challenge":"a swimming race","winner":0 or 1 (index of the winning creature),"story":"3 to 4 fun sentences","fact":"one real animal fact"}}`;
   }
   if (mode === "story") {
     const theme = clip(b.theme, 60) || "Zoo Trip";
@@ -100,9 +100,11 @@ Call give_answer with: {"title":"a fun title","blanks":[{"label":"an adjective",
   }
   if (mode === "fable") {
     const fable = clip(b.fable, 60) || "The Tortoise and the Hare";
-    return `${lvl}\nGAME: Once Upon a Now. Retell the classic public-domain fable or fairy tale "${fable}" (use only the original old tale, never any movie or modern copyrighted version, characters or songs) as if it happened TODAY, with phones, apps, tablets, video calls, delivery, streaming and so on. Keep the same characters and the same moral. Make it funny and kind.
+    return `${lvl}\nGAME: Once Upon a Now. The player chose: "${fable}".
+FIRST CHECK: it must be a real, old, public-domain fable, fairy tale or folk tale (for example Aesop, the Brothers Grimm, Hans Christian Andersen, Mother Goose, Perrault, or a traditional folk tale). If it is a modern book, movie, TV show, video game, brand, a real person, something made up, or anything not family friendly, set "ok": false and in "message" kindly say this door retells classic old stories, and suggest 2 classics they might like. Fix small spelling mistakes and use the proper title.
+Otherwise retell that classic fable or fairy tale (use only the original old tale, never any movie or modern copyrighted version, characters or songs) as if it happened TODAY, with phones, apps, tablets, video calls, delivery, streaming and so on. Keep the same characters and the same moral. Make it funny and kind.
 Write 6 short pages (${age === "young" ? "2 to 3 short sentences" : "3 to 5 sentences"} each). Then the moral, then what changed from the old version to now, then questions to talk about together.
-Call give_answer with: {"title":"a fun modern title","classic":"two sentences telling the original old story","pages":[{"emoji":"one emoji","text":""}],"moral":"the moral in one simple sentence","thenNow":[{"then":"in the old story...","now":"in our version..."}],"talk":["3 short questions to talk about together"]}
+Call give_answer with (real JSON values, never JSON written inside a string): {"ok":true,"title":"a fun modern title","classic":"two sentences telling the original old story","pages":[{"emoji":"one emoji","text":""}],"moral":"the moral in one simple sentence","thenNow":[{"then":"in the old story...","now":"in our version..."}],"talk":["3 short questions to talk about together"]}
 thenNow has exactly 4 items.`;
   }
   if (mode === "react") {
@@ -151,7 +153,7 @@ module.exports = async (req, res) => {
   const p = prompt(mode, b);
   try {
     const [model, max] = MODES[mode];
-    const data = await anthropic(p, model, max);
+    const data = await anthropic(p, model, max, mode === "react" ? (b.step === "start" ? "react_start" : "react_turn") : mode);
     const j = answerOf(data) || {};
     const out = clean(mode, j, b);
     if (!out) return res.status(200).json(Object.assign({ ok: false, message: "Mr. Paul dropped the cards! Tap Try Again." }, b.debug ? { debug: why(data) } : {}));
@@ -191,7 +193,8 @@ function clean(mode, j, b) {
   }
   if (mode === "dinner") {
     if (j.ok === false) return { ok: true, off: true, message: clip(j.message, 300) || "Let's pick a real meal! Try one of the dinner buttons." };
-    const m = j.meal || {}, d = j.drink || {};
+    const m = (j.meal && typeof j.meal === "object") ? j.meal : { name: j.mealName, emoji: j.emoji, ingredients: j.ingredients, plate: j.plate, balance: j.balance, addOne: j.addOne };
+    const d = (j.drink && typeof j.drink === "object") ? j.drink : { name: j.drinkName, sugarTsp: j.sugarTsp, compare: j.compare, note: j.drinkNote };
     const groups = ["veggies", "fruit", "grains", "protein", "dairy", "extras"];
     const ings = arr(m.ingredients).slice(0, 8).map(x => ({ name: clip(x && x.name, 50), group: groups.includes(x && x.group) ? x.group : "extras", from: clip(x && x.from, 120), does: clip(x && x.does, 160) })).filter(x => x.name);
     const plate = {}; let tot = 0;
@@ -207,7 +210,10 @@ function clean(mode, j, b) {
   if (mode === "creature") {
     const FEAT = ["wings", "horns", "tail", "fins", "shell", "spots", "stripes", "long_neck", "claws", "antennae", "trunk", "big_ears", "tentacles", "beak", "mane"];
     const st = v => Math.max(1, Math.min(10, Math.round(Number(v) || 5)));
-    const cs = arr(j.creatures).slice(0, 2).map(c => ({
+    let raw = arr(j.creatures);
+    if (raw.length === 1) { const extra = j.mystery || j.challenger || j.mysteryCreature || j.creature2; if (extra && typeof extra === "object") raw = raw.concat([extra]); }
+    if (!raw.length && j.creature && typeof j.creature === "object") raw = [j.creature].concat(j.mystery ? [j.mystery] : []);
+    const cs = raw.slice(0, 2).map(c => ({
       name: clip(c && c.name, 40), tagline: clip(c && c.tagline, 120),
       parts: arr(c && c.parts).slice(0, 5).map(p => ({ part: clip(p && p.part, 30), from: clip(p && p.from, 30), science: clip(p && p.science, 220) })).filter(p => p.part),
       habitat: clip(c && c.habitat, 160), eats: clip(c && c.eats, 160), hides: clip(c && c.hides, 160),
@@ -225,6 +231,7 @@ function clean(mode, j, b) {
     return { ok: true, title: clip(j.title, 80), blanks, story, lesson: clip(j.lesson, 220) };
   }
   if (mode === "fable") {
+    if (j.ok === false) return { ok: true, off: true, message: clip(j.message, 300) || "This door retells classic old stories. Try The Tortoise and the Hare or The Ugly Duckling!" };
     const pages = arr(j.pages).slice(0, 6).map(p => ({ emoji: clip(p && p.emoji, 4) || "📖", text: clip(p && p.text, 600) })).filter(p => p.text);
     if (pages.length < 4) return null;
     return { ok: true, title: clip(j.title, 90), classic: clip(j.classic, 400), pages, moral: clip(j.moral, 200),
@@ -257,8 +264,35 @@ function extractJson(text) {
   try { return JSON.parse(raw); } catch (e) { try { return JSON.parse(raw.replace(/\r?\n/g, " ")); } catch (x) { return null; } }
 }
 const ANSWER_TOOL = { name: "give_answer", description: "Deliver the answer in the exact JSON shape the user message describes.", input_schema: { type: "object", additionalProperties: true, properties: {} } };
-async function anthropic(userPrompt, model, maxTokens) {
-  const body = { model: model || MODEL, max_tokens: maxTokens || 5000, system: SYSTEM, messages: [{ role: "user", content: userPrompt }], tools: [ANSWER_TOOL] };
+const STR = { type: "string" }, NUM = { type: "number" };
+const SCHEMAS = {
+  dinner: { type: "object", properties: {
+    ok: { type: "boolean" }, message: STR, mealName: STR, emoji: STR,
+    ingredients: { type: "array", items: { type: "object", properties: { name: STR, group: STR, from: STR, does: STR } } },
+    plate: { type: "object", properties: { veggies: NUM, fruit: NUM, grains: NUM, protein: NUM, dairy: NUM, extras: NUM } },
+    balance: STR, addOne: STR, drinkName: STR, sugarTsp: NUM,
+    compare: { type: "array", items: { type: "object", properties: { name: STR, sugarTsp: NUM } } },
+    drinkNote: STR, kind: STR, wow: STR, job: STR, image: STR } }
+};
+const OBJ = p => ({ type: "object", properties: p });
+const LIST = (items) => ({ type: "array", items });
+const CREATURE = OBJ({ name: STR, tagline: STR, parts: LIST(OBJ({ part: STR, from: STR, science: STR })), habitat: STR, eats: STR, hides: STR,
+  stats: OBJ({ speed: NUM, strength: NUM, smarts: NUM, stealth: NUM, swimming: NUM }), look: OBJ({ color: STR, features: LIST(STR) }) });
+const SIDE = OBJ({ name: STR, value: NUM, show: STR, image: STR });
+Object.assign(SCHEMAS, {
+  quiz: OBJ({ questions: LIST(OBJ({ for: STR, q: STR, choices: LIST(STR), answer: NUM, wow: STR, image: STR })) }),
+  whats: OBJ({ mysteries: LIST(OBJ({ answer: STR, aliases: LIST(STR), clues: LIST(STR), wrong: LIST(STR), wow: STR, image: STR })) }),
+  thisthat: OBJ({ rounds: LIST(OBJ({ q: STR, a: SIDE, b: SIDE, unit: STR, winner: STR, why: STR })) }),
+  creature: OBJ({ creatures: LIST(CREATURE), faceoff: OBJ({ challenge: STR, winner: NUM, story: STR, fact: STR }) }),
+  story: OBJ({ title: STR, blanks: LIST(OBJ({ label: STR, hint: STR })), story: STR, lesson: STR }),
+  fable: OBJ({ ok: { type: "boolean" }, message: STR, title: STR, classic: STR, pages: LIST(OBJ({ emoji: STR, text: STR })), moral: STR, thenNow: LIST(OBJ({ then: STR, now: STR })), talk: LIST(STR) }),
+  react_start: OBJ({ title: STR, scene: STR, character: OBJ({ name: STR, emoji: STR, role: STR }), says: STR, ideas: LIST(STR) }),
+  react_turn: OBJ({ reacts: STR, mood: STR, coaches: LIST(OBJ({ name: STR, plus: STR, try: STR })), safety: { type: "boolean" }, coachSafety: STR, ideas: LIST(STR),
+    summary: OBJ({ stars: NUM, went: STR, bigIdea: STR, realLife: STR }) })
+});
+async function anthropic(userPrompt, model, maxTokens, mode) {
+  const tool = SCHEMAS[mode] ? Object.assign({}, ANSWER_TOOL, { input_schema: SCHEMAS[mode] }) : ANSWER_TOOL;
+  const body = { model: model || MODEL, max_tokens: maxTokens || 5000, system: SYSTEM, messages: [{ role: "user", content: userPrompt }], tools: [tool] };
   // Same pattern as the other Learn...Wow! tools: the fast model gets thinking off and a forced tool call;
   // the stronger model keeps its default and is asked (not forced) to use the tool.
   const fast = /haiku/i.test(body.model);
@@ -290,12 +324,32 @@ function unwrap(v, depth) {
     return v;
   }
   if (Array.isArray(v)) return v.map(x => unwrap(x, depth + 1));
-  if (typeof v === "object") { const o = {}; for (const k in v) o[k] = unwrap(v[k], depth + 1); return o; }
+  if (typeof v === "object") {
+    const o = {};
+    for (const k in v) {
+      let x = v[k];
+      if (typeof x === "string" && x.trim()[0] === "{") {
+        const parsed = unwrap(x, depth + 1);
+        if (typeof parsed === "string") {
+          // e.g. "meal": "{...},\"drink\":{...},\"wow\":\"...\"" — rebuild it as part of this object
+          const t = x.trim();
+          for (const tail of ["", "}", "\"}", "}}", "\"}}", "]}", "\"]}"]) {
+            try { const w = JSON.parse('{"__v":' + t + tail); for (const kk in w) { if (kk === "__v") o[k] = unwrap(w.__v, depth + 1); else if (!(kk in v)) o[kk] = unwrap(w[kk], depth + 1); } x = null; break; } catch (e) {}
+          }
+          if (x !== null) o[k] = parsed;
+          continue;
+        }
+        o[k] = parsed; continue;
+      }
+      o[k] = unwrap(x, depth + 1);
+    }
+    return o;
+  }
   return v;
 }
 function why(data) {
   const t = textOf(data), tool = (data.content || []).find(c => c.type === "tool_use");
-  return { stop: data.stop_reason, usage: data.usage, tool: tool ? JSON.stringify(tool.input).slice(0, 500) : null, text: t.slice(0, 500) };
+  return { stop: data.stop_reason, usage: data.usage, tool: tool ? JSON.stringify(tool.input).slice(0, 4000) : null, text: t.slice(0, 500) };
 }
 
 module.exports._test = { prompt, clean };
