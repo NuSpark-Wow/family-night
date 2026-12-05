@@ -2,6 +2,9 @@
   "functions": {
     "api/play.js": {
       "maxDuration": 120
+    },
+    "api/aiimage.js": {
+      "maxDuration": 60
     }
   },
   "headers": [

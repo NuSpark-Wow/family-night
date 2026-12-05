@@ -34,7 +34,7 @@
     var title = reason === "budget" ? "You've reached this month's limit" : reason === "preview" ? "This is a members feature" : "You've used your tries";
     var text = reason === "budget"
       ? "Your membership has hit its monthly usage limit. It resets at the start of next month. Questions? Contact us at nusparklearnwow.com/support."
-      : "Join LearnWow to unlock all 40+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
+      : "Join LearnWow to unlock all 50+ experiences. 7-day trial, then $29.99/month. Cancel anytime.";
     var box = document.createElement("div");
     box.setAttribute("style", "position:fixed;inset:0;z-index:2147483647;background:rgba(10,25,60,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif");
     var btn = "display:inline-block;margin:6px;padding:14px 28px;border-radius:40px;font-weight:800;font-size:17px;text-decoration:none;";
@@ -67,7 +67,7 @@
       nudged = true;
       var n = document.createElement("div");
       n.setAttribute("style", "position:fixed;left:12px;bottom:58px;z-index:2147483646;max-width:300px;background:#fff;color:#123166;border-radius:14px;padding:12px 14px;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.3);border-top:4px solid #F2B33D");
-      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 40+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
+      n.innerHTML = '<b>One try left!</b><br>Members get every one of the 50+ experiences, with no limits. Start with a 7-day trial and cancel anytime.<div style="margin-top:8px"><a target="_top" href="' + JOIN + '" style="background:#F2B33D;color:#123166;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none">See membership</a> <button type="button" style="background:none;border:0;color:#123166;text-decoration:underline;cursor:pointer;font-size:13px">Got it</button></div>';
       n.querySelector("button").onclick = function () { n.remove(); };
       (document.body || document.documentElement).appendChild(n);
       setTimeout(function () { if (n.parentNode) n.remove(); }, 15000);
@@ -217,6 +217,54 @@ table.tn th{color:var(--gold);text-align:left;padding:0 12px;font-size:15px}
 .ideas button{background:transparent;color:#fff;border:2px dashed rgba(255,255,255,.5);border-radius:14px;padding:9px 12px;margin:4px 6px 4px 0;font-size:15px;font-weight:700;text-align:left}
 .safe{background:#fff0f0;color:#7a1410;border:3px solid var(--red);border-radius:16px;padding:14px;font-size:18px;font-weight:800;line-height:1.5;margin:10px 0}
 .load{text-align:center;padding:40px 10px}
+/* moving hourglass (Learn...Wow! waiting indicator) */
+.hg{display:inline-block;width:34px;height:48px;position:relative;animation:hgflip 2.4s ease-in-out infinite;flex:none}
+.hg:before,.hg:after{content:"";position:absolute;left:0;width:34px;height:22px;border:3px solid #f2b632;box-sizing:border-box}
+.hg:before{top:0;border-radius:4px 4px 50% 50%/4px 4px 100% 100%;background:linear-gradient(#4fb3e8,#4fb3e8) center bottom/100% 0 no-repeat;animation:hgdrain 2.4s linear infinite}
+.hg:after{bottom:0;border-radius:50% 50% 4px 4px/100% 100% 4px 4px;background:linear-gradient(#4fb3e8,#4fb3e8) center bottom/100% 0 no-repeat;animation:hgfill 2.4s linear infinite}
+.loading.small .hg{transform:scale(.75);animation-name:hgflipsm}
+.hg-sm{transform:scale(.5);margin:-12px -8px;animation-name:hgflipxs}
+@keyframes hgdrain{0%{background-size:100% 70%}80%,100%{background-size:100% 0}}
+@keyframes hgfill{0%{background-size:100% 0}80%,100%{background-size:100% 70%}}
+@keyframes hgflip{0%,80%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+@keyframes hgflipsm{0%,80%{transform:scale(.75) rotate(0)}100%{transform:scale(.75) rotate(180deg)}}
+@keyframes hgflipxs{0%,80%{transform:scale(.5) rotate(0)}100%{transform:scale(.5) rotate(180deg)}}
+/* realistic AI image under each step photo */
+.photo .ph img.on{cursor:zoom-in}
+.ai-area{padding:0 10px 10px}
+.ai-btn{display:block;width:100%;border:2px solid #4fb3e8;background:#fff;color:#4fb3e8;border-radius:999px;padding:9px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;min-height:42px}
+.ai-btn:hover{background:#eef5fc}
+.ai-wait{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:13.5px;font-weight:700;padding:6px 2px}
+.ai-pic img{width:100%;border-radius:10px;display:block;cursor:zoom-in;margin-top:4px}
+.ai-label{font-size:12px;color:#b45309;font-weight:800;margin:6px 0}
+.ai-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ai-dl{border:1px solid #c9d2db;background:#f4f7fa;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.ai-tweak{margin-top:8px}
+.ai-tweak label{display:block;font-size:12.5px;font-weight:800;color:var(--steel);margin-bottom:4px}
+.ai-trow{display:flex;gap:6px}
+.ai-trow input{flex:1;min-width:0;border:1px solid #c9d2db;border-radius:9px;padding:8px 9px;font:inherit;font-size:16px;outline:none}
+.ai-trow input:focus{border-color:#4fb3e8}
+.ai-trow button{flex:none;border:0;border-radius:9px;background:#4fb3e8;color:#fff;font-weight:800;padding:0 12px;cursor:pointer}
+.ai-trow button:disabled{opacity:.5}
+.ai-hint{font-size:11.5px;color:var(--soft);margin-top:4px}
+.ai-note{font-size:12.5px;color:#9a3412;margin-top:6px}
+/* tap to enlarge: opens right where the picture is */
+.lwlb{position:absolute;left:0;right:0;top:0;background:rgba(10,16,24,.93);display:none;z-index:99999;padding:0 12px}
+.lwlb-in{position:relative;max-width:1100px;margin:0 auto;padding:52px 0 24px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.lwlb img{width:100%;height:auto;border-radius:10px;background:#fff}
+.lwlb .x{position:absolute;top:4px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;cursor:pointer;line-height:1}
+.lwlb .lbl{color:#f2b632;font-size:13px;font-weight:700}
+.lwlb .dl{border:1px solid #f2b632;background:transparent;color:#f2b632;border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.lwlb .hide,.ai-area .hide{display:none !important}
+@media print{.ai-btn,.ai-tweak,.ai-dl,.lwlb{display:none !important}}
+.load .hg{display:block;margin:0 auto 14px}
+.ai-area{padding:10px 0 0}
+.panel > .ai-area .ai-wait,.panel > .ai-area .ai-hint,.panel > .ai-area .ai-tweak label{color:var(--soft)}
+.ccard .ai-wait,.ccard .ai-hint,.ccard .ai-tweak label{color:#46557a}
+.ai-label{color:#f2b632}
+.ccard .ai-label{color:#b45309}
+.hide{display:none !important}
+
 .load .sp{width:62px;height:62px;border:7px solid rgba(242,182,50,.25);border-top-color:var(--gold);border-radius:50%;margin:0 auto 14px;animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .err{background:#ffe9e7;color:#7a1410;border-radius:14px;padding:14px;font-weight:800}
@@ -257,6 +305,7 @@ table.tn th{color:var(--gold);text-align:left;padding:0 12px;font-size:15px}
   <div id="view"></div>
   <div class="foot">Family Night from NuSparkLearnWow.com · Nothing you type is saved. We never ask for names, schools or photos.<br>Grown-ups: food facts are general learning, not medical advice. Check allergies with your doctor.</div>
 </div>
+<div class="lwlb" id="lwlb"><div class="lwlb-in" id="lwlbIn"><button class="x" aria-label="Close" id="lwlbX">&times;</button><img id="lwlbImg" alt=""><div class="lbl hide" id="lwlbLbl">AI illustration, not a real photo</div><button class="dl hide" id="lwlbDl">&#11015; Download Picture</button></div></div>
 <script>
 const ICONS = {"quiz": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><rect x=\"30\" y=\"58\" width=\"60\" height=\"38\" rx=\"6\" fill=\"#f2b632\"/><rect x=\"36\" y=\"64\" width=\"48\" height=\"10\" rx=\"3\" fill=\"#0b1730\"/><text x=\"60\" y=\"73\" font-size=\"9\" fill=\"#f2b632\" text-anchor=\"middle\" font-weight=\"bold\">SCORE</text><ellipse cx=\"60\" cy=\"56\" rx=\"20\" ry=\"6\" fill=\"#c9342f\"/><path d=\"M44 56 Q60 34 76 56\" fill=\"#e2463f\"/><path d=\"M30 40 l-8 -6 M90 40 l8 -6 M60 26 v-10\" stroke=\"#f2b632\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"60\" y=\"90\" font-size=\"14\" fill=\"#0b1730\" text-anchor=\"middle\" font-weight=\"bold\">?</text></svg>", "whats": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><circle cx=\"52\" cy=\"52\" r=\"26\" fill=\"#cfe6ff\" stroke=\"#f2b632\" stroke-width=\"7\"/><line x1=\"71\" y1=\"71\" x2=\"92\" y2=\"92\" stroke=\"#f2b632\" stroke-width=\"11\" stroke-linecap=\"round\"/><text x=\"52\" y=\"63\" font-size=\"32\" fill=\"#14284f\" text-anchor=\"middle\" font-weight=\"bold\">?</text><circle cx=\"88\" cy=\"30\" r=\"4\" fill=\"#f2b632\"/><circle cx=\"98\" cy=\"44\" r=\"3\" fill=\"#f2b632\"/></svg>", "thisthat": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><circle cx=\"36\" cy=\"58\" r=\"22\" fill=\"#4fb3e8\"/><circle cx=\"84\" cy=\"58\" r=\"22\" fill=\"#7cc46a\"/><text x=\"36\" y=\"66\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">A</text><text x=\"84\" y=\"66\" font-size=\"22\" fill=\"#fff\" text-anchor=\"middle\" font-weight=\"bold\">B</text><circle cx=\"60\" cy=\"58\" r=\"13\" fill=\"#f2b632\"/><text x=\"60\" y=\"63\" font-size=\"12\" fill=\"#0b1730\" text-anchor=\"middle\" font-weight=\"bold\">VS</text><rect x=\"28\" y=\"88\" width=\"10\" height=\"14\" fill=\"#f2b632\"/><rect x=\"42\" y=\"80\" width=\"10\" height=\"22\" fill=\"#f2b632\"/><rect x=\"68\" y=\"84\" width=\"10\" height=\"18\" fill=\"#cfd8ea\"/><rect x=\"82\" y=\"92\" width=\"10\" height=\"10\" fill=\"#cfd8ea\"/></svg>", "dinner": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><circle cx=\"60\" cy=\"62\" r=\"30\" fill=\"#ffffff\"/><circle cx=\"60\" cy=\"62\" r=\"22\" fill=\"#eef2f8\"/><path d=\"M60 62 L60 40 A22 22 0 0 1 82 62 Z\" fill=\"#7cc46a\"/><path d=\"M60 62 L82 62 A22 22 0 0 1 60 84 Z\" fill=\"#e2463f\"/><path d=\"M60 62 L60 84 A22 22 0 0 1 38 62 Z\" fill=\"#f2b632\"/><path d=\"M60 62 L38 62 A22 22 0 0 1 60 40 Z\" fill=\"#c98a4b\"/><path d=\"M18 36 v16 M14 36 v10 q4 6 8 0 v-10 M18 52 v40\" stroke=\"#f2b632\" stroke-width=\"4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M102 36 q-7 10 0 24 v32\" stroke=\"#f2b632\" stroke-width=\"5\" stroke-linecap=\"round\" fill=\"none\"/></svg>", "creature": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><path d=\"M22 58 q-10 -18 10 -20 q2 14 10 18 Z\" fill=\"#f2b632\"/><path d=\"M98 58 q10 -18 -10 -20 q-2 14 -10 18 Z\" fill=\"#f2b632\"/><ellipse cx=\"60\" cy=\"66\" rx=\"30\" ry=\"28\" fill=\"#8e6ad8\"/><path d=\"M42 44 l-6 -16 l14 10 Z M78 44 l6 -16 l-14 10 Z\" fill=\"#f2b632\"/><circle cx=\"50\" cy=\"60\" r=\"8\" fill=\"#fff\"/><circle cx=\"70\" cy=\"60\" r=\"8\" fill=\"#fff\"/><circle cx=\"51\" cy=\"61\" r=\"4\" fill=\"#0b1730\"/><circle cx=\"71\" cy=\"61\" r=\"4\" fill=\"#0b1730\"/><path d=\"M50 76 q10 8 20 0\" stroke=\"#0b1730\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M56 78 l2 4 l2 -4 M62 78 l2 4 l2 -4\" fill=\"#fff\"/><circle cx=\"44\" cy=\"84\" r=\"3\" fill=\"#b79cf0\"/><circle cx=\"76\" cy=\"84\" r=\"3\" fill=\"#b79cf0\"/></svg>", "story": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><path d=\"M18 40 q20 -8 42 2 v50 q-22 -10 -42 -2 Z\" fill=\"#ffffff\"/><path d=\"M102 40 q-20 -8 -42 2 v50 q22 -10 42 -2 Z\" fill=\"#eef2f8\"/><path d=\"M26 52 h26 M26 62 h12 M26 72 h22\" stroke=\"#9aa8c2\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"58\" width=\"14\" height=\"8\" rx=\"2\" fill=\"#f2b632\"/><path d=\"M68 52 h12 M68 62 h26 M68 72 h16\" stroke=\"#9aa8c2\" stroke-width=\"3\" stroke-linecap=\"round\"/><rect x=\"82\" y=\"48\" width=\"14\" height=\"8\" rx=\"2\" fill=\"#e2463f\"/><g transform=\"rotate(35 92 30)\"><rect x=\"86\" y=\"10\" width=\"10\" height=\"36\" rx=\"2\" fill=\"#f2b632\"/><path d=\"M86 46 l5 10 l5 -10 Z\" fill=\"#f7d9a0\"/><rect x=\"86\" y=\"10\" width=\"10\" height=\"6\" fill=\"#e2463f\"/></g><text x=\"30\" y=\"34\" font-size=\"16\" fill=\"#f2b632\" font-weight=\"bold\">!</text></svg>", "fable": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><rect x=\"22\" y=\"56\" width=\"40\" height=\"34\" fill=\"#cfd8ea\"/><path d=\"M22 56 v-10 h7 v6 h6 v-6 h7 v6 h6 v-6 h7 v6 h7 v-6 h0 v10\" fill=\"#cfd8ea\"/><rect x=\"18\" y=\"38\" width=\"12\" height=\"52\" fill=\"#b6c3dc\"/><path d=\"M16 38 l8 -14 l8 14 Z\" fill=\"#e2463f\"/><rect x=\"36\" y=\"70\" width=\"12\" height=\"20\" rx=\"6\" fill=\"#14284f\"/><rect x=\"66\" y=\"40\" width=\"34\" height=\"56\" rx=\"7\" fill=\"#0b1730\" stroke=\"#f2b632\" stroke-width=\"3\"/><rect x=\"71\" y=\"47\" width=\"24\" height=\"38\" rx=\"2\" fill=\"#4fb3e8\"/><path d=\"M76 70 l6 -8 l5 6 l3 -3 l5 7 Z\" fill=\"#7cc46a\"/><circle cx=\"88\" cy=\"55\" r=\"3\" fill=\"#f2b632\"/><circle cx=\"83\" cy=\"90\" r=\"2.5\" fill=\"#f2b632\"/><path d=\"M30 28 l2 5 l5 0 l-4 3 l2 5 l-5 -3 l-5 3 l2 -5 l-4 -3 l5 0 Z\" fill=\"#f2b632\"/></svg>", "react": "<svg viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"56\" fill=\"#1d3a6e\"/><path d=\"M16 34 h52 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-30 l-12 10 v-10 h-10 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8 Z\" fill=\"#4fb3e8\"/><path d=\"M52 56 h44 a8 8 0 0 1 8 8 v20 a8 8 0 0 1 -8 8 h-6 v10 l-12 -10 h-26 a8 8 0 0 1 -8 -8 v-20 a8 8 0 0 1 8 -8 Z\" fill=\"#f2b632\"/><circle cx=\"32\" cy=\"53\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"44\" cy=\"53\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"56\" cy=\"53\" r=\"3.5\" fill=\"#fff\"/><path d=\"M74 70 c-6 -8 -18 -2 -10 8 l10 9 l10 -9 c8 -10 -4 -16 -10 -8 Z\" fill=\"#e2463f\"/></svg>"};
 const DOORS = [
@@ -323,7 +372,7 @@ const LOADS = {
 };
 function loading(id){
   const msgs = LOADS[id] || ["Loading..."]; let i = 0;
-  view.innerHTML = `<div class="panel">${head(id)}<div class="load"><div class="sp"></div><div id="lm" style="font-size:19px;font-weight:800">${msgs[0]}</div></div></div>`;
+  view.innerHTML = `<div class="panel">${head(id)}<div class="load"><span class="hg" aria-hidden="true"></span><div id="lm" style="font-size:19px;font-weight:800">${msgs[0]}</div></div></div>`;
   const run = S.run; const t = setInterval(() => { if (run !== S.run || !$("#lm")) return clearInterval(t); i = (i + 1) % msgs.length; $("#lm").textContent = msgs[i]; }, 1800);
 }
 async function api(body){
@@ -597,6 +646,95 @@ function dinnerShow(j, meal, drink){
   say(m.name + ". " + m.balance + " " + d.note + " " + j.wow);
 }
 
+/* ---------- "See a Realistic AI Image" (Gemini, made only when tapped, kept for this visit only) ---------- */
+const aiMem = {};
+function aiEl(tag, props, ...kids){
+  const n = document.createElement(tag);
+  for (const k in (props || {})) {
+    if (k === "text") n.textContent = props[k];
+    else if (k === "class") n.className = props[k];
+    else if (k.slice(0, 2) === "on") n.addEventListener(k.slice(2), props[k]);
+    else n.setAttribute(k, props[k]);
+  }
+  kids.forEach(c => n.append(c));
+  return n;
+}
+let aiName = "", aiStyle = "real";
+
+function aiArea(desc, style, label){
+  const key = (style || "real") + "|" + desc.slice(0, 300);
+  const box = aiEl("div", { class: "ai-area" });
+  const btn = aiEl("button", { class: "ai-btn", type: "button", text: label || "✨ See a Realistic AI Image" });
+  const wait = aiEl("div", { class: "ai-wait hide" }, aiEl("span", { class: "hg hg-sm", "aria-hidden": "true" }), aiEl("span", { text: "Making your picture (about 30 seconds)…" }));
+  const note = aiEl("div", { class: "ai-note hide" });
+  const pic = aiEl("div", { class: "ai-pic hide" });
+  box.append(btn, wait, pic, note);
+  let cur = null, tweaks = 0;
+  const show = d => {
+    cur = d; pic.innerHTML = "";
+    const im = aiEl("img", { src: "data:" + d.type + ";base64," + d.data, alt: "AI illustration", title: "Tap to see it bigger" });
+    im.addEventListener("click", () => openBig(im, cur));
+    const input = aiEl("input", { type: "text", maxlength: "200", autocomplete: "off", "aria-label": "Change the picture" });
+    const go = aiEl("button", { type: "button", text: "Update" });
+    const tweak = async () => {
+      const change = input.value.trim(); if (!change) return;
+      if (tweaks >= 4) { note.textContent = "That's the most changes for one picture."; note.classList.remove("hide"); return; }
+      go.disabled = true; note.classList.add("hide"); wait.classList.remove("hide");
+      try { const d2 = await callAi({ prompt: desc, edit: cur, change, style }); tweaks++; aiMem[key] = d2; show(d2); }
+      catch(e){ note.textContent = e.message; note.classList.remove("hide"); go.disabled = false; }
+      wait.classList.add("hide");
+    };
+    go.onclick = tweak; input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); tweak(); } });
+    pic.append(im, aiEl("div", { class: "ai-label", text: "AI illustration, not a real photo" }),
+      aiEl("div", { class: "ai-row" }, aiEl("button", { class: "ai-dl", type: "button", text: "⬇ Download Picture", onclick: () => downloadPic(cur) })),
+      aiEl("div", { class: "ai-tweak" }, aiEl("label", { text: "Change the picture?" }), aiEl("div", { class: "ai-trow" }, input, go),
+        aiEl("div", { class: "ai-hint", text: "Examples: make it sillier · show it at night · zoom in closer" })));
+    pic.classList.remove("hide"); btn.classList.add("hide");
+  };
+  if (aiMem[key]) show(aiMem[key]);
+  btn.onclick = async () => {
+    btn.classList.add("hide"); note.classList.add("hide"); wait.classList.remove("hide");
+    try { const d = await callAi({ prompt: desc, style }); aiMem[key] = d; show(d); }
+    catch(e){ note.textContent = e.message; note.classList.remove("hide"); btn.textContent = "✨ Try the Realistic AI Image again"; btn.classList.remove("hide"); }
+    wait.classList.add("hide");
+  };
+  return box;
+}
+async function callAi(body){
+  const r = await fetch("/api/aiimage", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.data) throw new Error(d.error || d.message || "The picture couldn't be made this time.");
+  return { type: d.type, data: d.data };
+}
+function downloadPic(d){
+  if (!d) return;
+  const bytes = Uint8Array.from(atob(d.data), c => c.charCodeAt(0));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([bytes], { type: d.type }));
+  const name = aiName || "family-night";
+  a.download = String(name).replace(/[^a-z0-9 _-]+/gi, "").trim().replace(/\s+/g, "-").toLowerCase().slice(0, 50) + "-ai-image." + (d.type.indexOf("jpeg") > -1 ? "jpg" : "png");
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+/* tap any picture to see it bigger (opens where the picture is) */
+let bigPic = null;
+function openBig(imgEl, aiData){
+  const lb = document.getElementById("lwlb"); if (!lb || !imgEl.src) return;
+  bigPic = aiData;
+  document.getElementById("lwlbImg").src = imgEl.src;
+  document.getElementById("lwlbLbl").classList.toggle("hide", !aiData);
+  document.getElementById("lwlbDl").classList.toggle("hide", !aiData);
+  const top = imgEl.getBoundingClientRect().top + window.scrollY;
+  lb.style.height = Math.max(document.documentElement.scrollHeight, top + 1400) + "px";
+  document.getElementById("lwlbIn").style.marginTop = Math.max(0, top - 60) + "px";
+  lb.style.display = "block";
+}
+function closeBig(){ const lb = document.getElementById("lwlb"); if (lb) lb.style.display = "none"; }
+document.addEventListener("click", e => {
+  const t = e.target; if (!t || !t.id) return;
+  if (t.id === "lwlbX" || t.id === "lwlbImg" || t.id === "lwlb" || t.id === "lwlbIn") closeBig();
+  if (t.id === "lwlbDl") downloadPic(bigPic);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeBig(); });
 /* ===== 5. CREATE-A-CREATURE ===== */
 const ANIMALS = [["🦈","Shark"],["🐆","Cheetah"],["🦉","Owl"],["🐙","Octopus"],["🐘","Elephant"],["🦅","Eagle"],["🐢","Turtle"],["🦘","Kangaroo"],["🦎","Chameleon"],["🦍","Gorilla"],["🦇","Bat"],["🐧","Penguin"],["🐍","Snake"],["🐸","Frog"],["🦁","Lion"],["🐬","Dolphin"]];
 const POWERS = [["✨","Glows in the dark"],["🫥","Turns invisible"],["🔊","Super loud call"],["🧲","Sticks to walls"],["💨","Super speed"],["🛡️","Armor skin"],["🧠","Genius brain"],["🌈","Changes color"]];
@@ -657,6 +795,11 @@ function crShow(j, built){
     <div class="h3">🏁 Face-off: ${esc(f.challenge)}</div><div class="box">${esc(f.story)}<br><br><b class="k">🏆 Winner: ${esc(cs[f.winner].name)}!</b></div>
     <div class="wow"><b>Real animal fact:</b> ${esc(f.fact)}</div>
     <div class="noprint"><button class="big" id="again">Build New Creatures</button><button class="ghost" id="rm">Rematch, Same Animals</button><button class="ghost" id="pr">Print</button></div></div>`;
+  view.querySelectorAll(".ccard").forEach((card, i) => { const c = cs[i]; if (!c) return;
+    const from = [...new Set((c.parts || []).map(p => p.from).filter(Boolean))].join(", ");
+    const ai = aiArea("A realistic photo of an imaginary creature called " + c.name + (from ? ", a mix of these animals: " + from : "") + ". " + (c.parts || []).map(p => p.part + " from the " + p.from).join("; ").slice(0, 260) + ". Shown in its home: " + String(c.habitat || "").slice(0, 120) + ".", "real", "✨ See " + c.name + " for Real");
+    ai.addEventListener("click", () => { aiName = c.name; }, true);
+    const svg = card.querySelector("svg.crit"); if (svg) svg.after(ai); else card.append(ai); });
   $("#again").onclick = crPick; $("#rm").onclick = () => crStart(built); $("#pr").onclick = () => window.print();
   say("Meet " + cs[0].name + " and " + cs[1].name + "! Face-off: " + f.challenge + ". " + f.story + " The winner is " + cs[f.winner].name + "!");
 }
@@ -689,6 +832,8 @@ function storyShow(j, words, theme){
   view.innerHTML = `<div class="panel">${head("story")}<div class="h3" style="font-size:28px">${esc(j.title)}</div><div class="story">${html}</div>
     <div class="wow"><b>Word wizard tip:</b> ${esc(j.lesson)}</div>
     <div class="noprint"><button class="big" id="rd">🔊 Read It Out Loud</button><button class="ghost" id="same">Same Story, New Words</button><button class="ghost" id="nw">New Story</button><button class="ghost" id="pr">Print</button></div></div>`;
+  { const st = view.querySelector(".story"); if (st) { const ai = aiArea("A funny picture-book illustration of this silly story, titled " + j.title + ": " + plain.replace(/\s+/g, " ").slice(0, 320), "storybook", "✨ See a Picture of Our Story");
+    ai.addEventListener("click", () => { aiName = j.title; }, true); st.after(ai); } }
   $("#rd").onclick = () => { const was = S.read; S.read = true; say(j.title + ". " + plain); S.read = was; };
   $("#same").onclick = () => storyFill(j, theme); $("#nw").onclick = storyPick; $("#pr").onclick = () => window.print();
   say(j.title + ". " + plain);
@@ -732,6 +877,8 @@ function fableRead(j, fable){
         <div class="h3">Then vs. Now</div><table class="tn"><tr><th>📜 In the old story</th><th>📱 In our version</th></tr>${j.thenNow.map(t => `<tr><td>${esc(t.then)}</td><td>${esc(t.now)}</td></tr>`).join("")}</table>
         <div class="h3">${S.together ? "Talk about it together" : "Think about it"}</div>${j.talk.map((t, k) => `<div class="clue"><b>${k + 1}</b><span>${esc(t)}</span></div>`).join("")}
         <div class="noprint"><button class="ghost" id="ra">Read It Again</button><button class="big" id="nw">Pick Another Story</button><button class="ghost" id="pr">Print</button></div></div>`;
+      { const mo = view.querySelector(".wow"); if (mo) { const ai = aiArea("A cheerful picture-book illustration of " + j.title + ", retold as if it happened today with phones and modern life. The lesson: " + String(j.moral || "").slice(0, 200), "storybook", "✨ See a Picture of This Story");
+        ai.addEventListener("click", () => { aiName = j.title; }, true); mo.after(ai); } }
       $("#ra").onclick = () => { i = 0; paint(); }; $("#nw").onclick = fablePick;
       $("#pr").onclick = () => { const w = view.innerHTML; view.innerHTML = `<div class="panel"><div class="h3" style="font-size:28px">${esc(j.title)}</div>${j.pages.map(p => `<div class="page" style="margin:10px 0"><div class="pe">${esc(p.emoji)}</div><p>${esc(p.text)}</p></div>`).join("")}<div class="wow"><b>The moral:</b> ${esc(j.moral)}</div></div>`; window.print(); setTimeout(() => { i = j.pages.length; paint(); }, 500); };
       say("The moral. " + j.moral + " " + (j.talk[0] || ""));
